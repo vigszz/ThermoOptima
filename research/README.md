@@ -1,0 +1,17 @@
+## Reproduce
+Use Python 3.12 from this folder. Run python -m pip install -r requirements.txt, then python audit.py, python refine.py, python stress.py and python learn.py. Reference output is in results.txt. The two prior notebooks recreate the simulation grid and surface search. Run them separately in Colab or Jupyter if you need to regenerate their supplied CSVs. 
+
+engineering.py uses the Phase 5 heat balances and adds an optional flash plus residual water calculation. Only unflashed liquid at the new saturation temperature can supply further heat. audit.py checks all 16 results and outputs six reference cases. For the hybrid test it uses product fractions 1 and 0.93 and only residual liquid at the second exchanger. refine.py adjusts the main area split with fixed total area and checks the shortlist with the original equation solver. design2.json is the two-preheater candidate, design7.json the four-preheater candidate. Areas follow effect order 1,2,3. Fractions follow product to 1,2 then liquid condensate to 1,2. The final two are zero for flash. Design studies use an 8°C minimum gap, 65°C minimum product exit and 100°C liquid return floor. Flash liquor and steam stay separate from caustic. Surface bounds and the 165°C peak liquor and 0.95 MPa supply ceilings in the last search are screening assumptions. The assumed U values depend on flow and geometry in real service.
+
+## Accuracy
+The numerical balances close by construction. This does not validate material properties, corrosion resistance, film wetting or industrial energy savings. The 615 distinct Phase 4 rows are artificial. Linear regression trained without the entire 60°C group performed best on 123 withheld cases. Its coefficients in linear.json use intercept, feed °C, final pressure kPa, minimum gap °C, product fraction, and flash, liquid and neither indicators. The dashboard embeds these coefficients and the checked cases. The XGBoost file is a comparison model. The final designs change the original areas, so use physics for them.
+
+## Finance
+Annual gross = (baseline steam minus candidate steam) × hours × price. Subtract added electricity, upkeep and any lost return heat or other penalties. Payback = installed cost / positive annual net. Illustrative emission reduction = avoided steam mass × steam factor minus added kWh × grid factor. Replace all assumed costs and factors with verified site values. A project replacing existing heaters may have no positive net benefit.
+
+## Questions for the panel
+Why two heaters? Four reduce demand by about 1.26 kg/h more but add two services and change boiler return. Ask for quotes before switching.
+Why 30.4%? The two cases have identical main areas and both recover flash steam. The baseline has no product preheating. If the existing design has two heaters with the original split the simulated reduction is only 4.4%.
+Is 160 kg/h mandatory? The brief specifies 32% to 48% and three effects. It gives no numeric steam target. We did not reach our internal 160 kg/h goal at matched conditions.
+What can fail? Feed variability, scale, pressure loss, heat transfer changes or incompatible materials. At U = 0.45 kW/(m² K), the same two heaters with reduced duty require 168.78 kg/h.
+What would validate the case? Get a site process diagram, actual areas, hourly feed and steam data, product tests and utility costs. Compare stable periods independently at equal throughput and strength, then assess total utility cost.

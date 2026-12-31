@@ -1,0 +1,7 @@
+numpy
+scipy
+pandas
+iapws==1.5.5
+scikit-learn
+xgboost
+matplotlib
